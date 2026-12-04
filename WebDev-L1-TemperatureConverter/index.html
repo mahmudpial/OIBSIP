@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta
+      name="description"
+      content="Convert temperatures between Celsius, Fahrenheit, and Kelvin."
+    >
+    <title>Temperature Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#converter">Skip to converter</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Temperature Converter home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M14 14.76V5a3 3 0 0 0-6 0v9.76a5 5 0 1 0 6 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 12V5M11 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Temperature <strong>Converter</strong></span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="converter-section" id="converter" aria-labelledby="page-title">
+        <div class="intro">
+          <h1 id="page-title">Convert any<br class="responsive-break"> <span>temperature.</span></h1>
+          <p class="intro-copy">
+            Convert Celsius, Fahrenheit, and Kelvin in one simple step.
+          </p>
+        </div>
+
+        <div class="converter-card">
+          <form id="temperature-form" novalidate>
+            <div class="fields">
+              <div class="field-group">
+                <label for="temperature">Temperature</label>
+                <input
+                  id="temperature"
+                  name="temperature"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="e.g. 25"
+                  aria-describedby="temperature-hint input-error"
+                  aria-invalid="false"
+                  required
+                >
+                <span class="field-hint" id="temperature-hint">Enter a number to convert.</span>
+              </div>
+              <div class="field-group unit-field">
+                <label for="unit">From</label>
+                <select id="unit" name="unit">
+                  <option value="celsius">Celsius (°C)</option>
+                  <option value="fahrenheit">Fahrenheit (°F)</option>
+                  <option value="kelvin">Kelvin (K)</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="error-message" id="input-error" role="alert" hidden></p>
+
+            <button class="convert-button" type="submit">
+              Convert temperature <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <section class="results" id="results" aria-labelledby="results-title" aria-live="polite" hidden>
+            <div class="results-heading">
+              <div>
+                <p class="result-eyebrow">Your conversion</p>
+                <h2 id="results-title">Here are your results</h2>
+              </div>
+              <span class="result-icon" aria-hidden="true">✓</span>
+            </div>
+            <div class="result-grid">
+              <article class="result-item">
+                <span class="result-unit">Celsius</span>
+                <p class="result-value" data-result="celsius"></p>
+                <span class="unit-symbol">°C</span>
+              </article>
+              <article class="result-item result-primary">
+                <span class="result-unit">Fahrenheit</span>
+                <p class="result-value" data-result="fahrenheit"></p>
+                <span class="unit-symbol">°F</span>
+              </article>
+              <article class="result-item">
+                <span class="result-unit">Kelvin</span>
+                <p class="result-value" data-result="kelvin"></p>
+                <span class="unit-symbol">K</span>
+              </article>
+            </div>
+          </section>
+
+          <p class="absolute-zero-note">
+            <span aria-hidden="true">i</span>
+            Absolute zero: −273.15 °C, −459.67 °F, or 0 K.
+          </p>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
